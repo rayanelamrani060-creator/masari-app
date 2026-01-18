@@ -1,1 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فضائي الخاص</title>
 
+<!-- Manifest -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#151515">
+
+<style>
+body{
+  margin:0;
+  font-family: Tahoma, sans-serif;
+  background:#0e0e10;
+  color:#fff;
+}
+
+/* Header */
+header{
+  background:#151515;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #222;
+}
+header h1{
+  font-size:16px;
+  margin:0;
+}
+.menu{font-size:22px; cursor:pointer}
+
+/* Card */
+.container{padding:15px}
+.card{
+  background:#1a1a1a;
+  border-radius:12px;
+  padding:15px;
+  box-shadow:0 0 10px rgba(0,0,0,.5);
+}
+
+/* Table */
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+}
+th,td{
+  padding:10px;
+  border-bottom:1px solid #2a2a2a;
+  text-align:center;
+}
+th{color:#bbb;background:#202020}
+.subject{text-align:right}
+
+/* Inputs */
+input{
+  width:60px;
+  background:#111;
+  border:1px solid #333;
+  color:#fff;
+  text-align:center;
+  border-radius:5px;
+  padding:4px;
+}
+
+/* Average */
+.average{
+  margin-top:15px;
+  text-align:center;
+  font-size:16px;
+  color:#4da3ff;
+}
+
+/* Footer */
+footer{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:#151515;
+  border-top:1px solid #222;
+  display:flex;
+  justify-content:space-around;
+  padding:10px 0;
+}
+footer div{color:#aaa;font-size:13px}
+.active{color:#4da3ff;font-weight:bold}
+
+/* Responsive */
+@media(max-width:600px){
+  table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>كل ما يتعلق بمسارك الدراسي<br>فضائي الخاص</h1>
+  <div class="menu">☰</div>
+</header>
+
+<div class="container">
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>المادة</th>
+          <th>المعامل</th>
+          <th>النقطة</th>
+        </tr>
+      </thead>
+      <tbody id="marks">
+        <tr>
+          <td class="subject">المواطنة والسلوك</td>
+          <td>1</td>
+          <td><input value="20"></td>
+        </tr>
+        <tr>
+          <td class="subject">الاجتماعيات</td>
+          <td>2</td>
+          <td><input value="16"></td>
+        </tr>
+        <tr>
+          <td class="subject">التربية الإسلامية</td>
+          <td>2</td>
+          <td><input value="13"></td>
+        </tr>
+        <tr>
+          <td class="subject">الرياضيات</td>
+          <td>7</td>
+          <td><input value="16"></td>
+        </tr>
+        <tr>
+          <td class="subject">الفلسفة</td>
+          <td>2</td>
+          <td><input value="17.25"></td>
+        </tr>
+        <tr>
+          <td class="subject">الفيزياء والكيمياء</td>
+          <td>7</td>
+          <td><input value="15.75"></td>
+        </tr>
+        <tr>
+          <td class="subject">اللغة الإنجليزية</td>
+          <td>2</td>
+          <td><input value="19.45"></td>
+        </tr>
+        <tr>
+          <td class="subject">اللغة العربية</td>
+          <td>2</td>
+          <td><input value="13.31"></td>
+        </tr>
+        <tr>
+          <td class="subject">اللغة الفرنسية</td>
+          <td>4</td>
+          <td><input value="15.15"></td>
+        </tr>
+        <tr>
+          <td class="subject">علوم الحياة والأرض</td>
+          <td>7</td>
+          <td><input value="11.98"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="average">
+      معدل الدورة: <span id="avg">14.55</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>الرئيسية</div>
+  <div class="active">فضائي الخاص</div>
+  <div>مجتمع دراستي</div>
+</footer>
+
+<script>
+// تسجيل Service Worker لتثبيت التطبيق لاحقاً
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+            </html>
